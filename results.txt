@@ -1,3 +1,10 @@
+test_accepted_files_execute_end_to_end (tests.test_evidence.Evidence.test_accepted_files_execute_end_to_end) ... ok
+test_document_drift (tests.test_evidence.Evidence.test_document_drift) ... ok
+test_empty_roster_or_unknown_status (tests.test_evidence.Evidence.test_empty_roster_or_unknown_status) ... ok
+test_failed_model_cannot_generate (tests.test_evidence.Evidence.test_failed_model_cannot_generate) ... ok
+test_malformed_host_blocks_review (tests.test_evidence.Evidence.test_malformed_host_blocks_review) ... ok
+test_openapi_sample_matches_recorded_plan (tests.test_evidence.Evidence.test_openapi_sample_matches_recorded_plan) ... ok
+test_server_override_or_external_reference (tests.test_evidence.Evidence.test_server_override_or_external_reference) ... ok
 test_401 (tests.test_flow.Suite.test_401) ... ok
 test_403 (tests.test_flow.Suite.test_403) ... ok
 test_429 (tests.test_flow.Suite.test_429) ... ok
@@ -14,6 +21,7 @@ test_redaction (tests.test_flow.Suite.test_redaction) ... ok
 test_retry_cap (tests.test_flow.Suite.test_retry_cap) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.003s
+Ran 21 tests in 0.013s
 
 OK
+PASS · Node logic checks with stub DOM · model rejection, URL gate, upload, navigation, 401, partial page, normal, 429, unsafe plan, approval, reset, invalid input

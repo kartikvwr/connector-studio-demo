@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.5:2b",
+  "candidates": 7,
+  "seconds": 11.39,
+  "input_tokens": 1409,
+  "output_tokens": 223,
+  "output": {
+    "identity": {
+      "path": "/user_busy_times",
+      "scope": "availability:read",
+      "fields": {
+        "name": "collection[].buffered_end_time",
+        "organization": "collection[].buffered_start_time"
+      }
+    },
+    "members": {
+      "path": "/contacts",
+      "scope": "contacts:read",
+      "fields": {
+        "id": "collection[].app_url",
+        "name": "collection[].name",
+        "email": "collection[].emails[].email",
+        "role": "collection[].job_title",
+        "joined": "collection[].first_email_date"
+      }
+    },
+    "events": {
+      "path": "/scheduled_events",
+      "scope": "scheduled_events:read",
+      "fields": {
+        "hosts": "collection[].event_guests[].email",
+        "start": "collection[].start_time",
+        "status": "collection[].status"
+      }
+    }
+  },
+  "paths_correct": 1,
+  "scopes_correct": 1,
+  "fields_correct": 2,
+  "approved": false
+}

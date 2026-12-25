@@ -1,34 +1,58 @@
-# Connector Studio
+# Connector Studio for CloudEagle
 
-[Try the interactive demo](https://kartikvwr.github.io/connector-studio-demo/) · [Explore six design states](https://kartikvwr.github.io/connector-studio-demo/design.html) · [Python test results](results.txt)
+[Run the prototype](https://kartikvwr.github.io/connector-studio-demo/) · [Walk through the designs](https://kartikvwr.github.io/connector-studio-demo/design.html) · [Figma board](https://www.figma.com/design/mflccfmt98l51xQxbZaB0Y/Connector-Studio-%E2%80%94-CloudEagle-%7C-Kartik?node-id=0-1) · [Test results](results.txt)
 
-A SaaS administrator can review a Calendly integration before deciding whether to investigate unused seats. This prototype never revokes access.
+An IT admin preparing for a renewal needs to know whose access deserves a second look. This prototype turns Calendly documentation into a constrained, read-only Python connector and explains the limits of the resulting evidence. It never removes anyone.
 
-## Two-minute evaluation
+## Try it in two minutes
 
-1. Open the demo and use the bundled synthetic organization, or upload [the sample JSON](example.json).
-2. Check the read permissions. Change the review period on the mapping screen and download the resulting Python connector.
-3. Try a malformed event page. The report is withheld. Switch to the successful sync or a retryable 429.
-4. Over 60 days, 35 of 50 fictional members hosted a qualifying event, 3 joined recently and 12 merit review. Compare 30 days (17 candidates) or 14 days (33).
-5. Try an unsafe spec. Approval locks. Restore the safe plan and enter a fictional reviewer name. Approval is session-only.
+1. Use the included Calendly documentation snapshot or upload [the example JSON](example.json). Switch to Qwen 2B to see a plausible but incorrect extraction. Return to Qwen 4B.
+2. Check the three permissions and inspect the mapping against the linked vendor documentation. Change the lookback window and download the generated Python client.
+3. Simulate a malformed page. The report is withheld. Try a 429 to see recovery.
+4. In the 60-day fixture, 35 of 50 members hosted active meetings and three joined recently. Review the other 12 with their managers. A shorter window increases that number to 17 at 30 days or 33 at 14 days. A meeting host is a usage proxy. The API data here cannot establish paid status, login activity or savings.
+5. Try an unsafe spec to lock approval. Restore it, choose a cadence and use a fictional reviewer name. Approval and scheduling are session previews only.
 
-## Technical scope
+The public page replays saved model outputs, checks compatible Calendly JSON in the browser, generates a Python file and simulates a sandbox with fictional records. The URL selects a pinned snapshot. It cannot fetch arbitrary sites, use credentials or launch a production sync. The separate local Streamlit app runs new inference.
 
-The public demo uses a reviewed Calendly mapping and synthetic fixtures. Upload checks only required paths, server and response declarations. The optional local Gemini lab proposes a structured mapping from vendor OpenAPI. It does not send a Calendly token or customer rows to the model. Use public vendor documentation only. Local extraction and live API calls require your own credentials and are separate from the public simulation.
+## What was measured
 
-The Python generator checks the full plan against a strict allowlist before filling a fixed template. No arbitrary model code runs. The default build is connector.py. The test double provides pagination, errors and synthetic records without network access. Do not assume that an event host is a paid license holder or that a missing event means someone no longer needs access.
+| Recorded extraction | Paths | Scopes | Fields | Elapsed | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Qwen 3.5 2B](evidence/qwen3.5-2b.json) | 1/3 | 1/3 | 2/10 | 11.39 s | Blocked |
+| [Qwen 3.5 4B](evidence/qwen3.5-4b.json) | 3/3 | 3/3 | 10/10 | 32.41 s | [Generated Python](evidence/qwen3.5-4b.py) |
+| [Gemma 3 12B](evidence/gemma3-12b.json) | 3/3 | 3/3 | 10/10 | 57.80 s | [Generated Python](evidence/gemma3-12b.py) |
+
+These are individual local Ollama runs on one document. Times include loading and generation. The seven candidates and field definitions were fixed. Qwen 4B was the faster of the two correct runs, so it is the prototype default. A separate Streamlit smoke test also returned an exact 4B mapping. No hosted inference fees were incurred. Local compute still costs time and memory. Test multiple providers and repeated runs before selecting a production model.
+
+[extract.py](extract.py) reduced 63 documented paths to 29 GET operations with a JSON success schema and no path variables. [The catalog](evidence/catalog.json) records the original source and file digest. To test selection, [benchmark.py](benchmark.py) supplied three manually shortlisted target operations and four distractors. The models received an 8,192-token context budget and used less than 1,800 input tokens each. The models chose paths, read scopes and field paths. The application supplies source links and derives pagination and authentication from the schema. The reference supplies the reviewed policy. Qwen 2B selected contacts as members and guests as hosts, which could misclassify seats.
+
+[The validator](validator.py) and schema evidence check reject mismatches before [the generator](generator.py) renders a fixed Python client. Only approved configuration enters executable files. [Runtime code](runtime.py) bounds attempts, wait time and pages, blocks redirects and logs only path, status and attempt. Both accepted files ran through the mock API in [the evidence tests](tests/test_evidence.py). The tests cover software behavior on fixtures. No authenticated Calendly account or production rollout was tested.
 
 ## Reproduce
 
-Use Python 3.11+ in a fresh virtual environment.
+Use Python 3.11+ in an isolated environment. No key or model is needed to replay the stored outputs.
 
     python -m pip install -r requirements.txt
+    python build.py
     python -m unittest discover -v
     node test_demo.cjs
+
+The Node check is optional and exercises browser logic with a stub DOM. For fresh inference, run Ollama locally with qwen3.5:4b installed. Start Streamlit on loopback and select Generate connector. Upload the [official OpenAPI YAML](https://developer.calendly.com/openapi/calendly-api.yaml) or keep the included catalog.
+
     LOCAL_MODE=1 streamlit run app.py --server.address 127.0.0.1
 
-Node is optional for browser logic checks. For the lab, set GEMINI_API_KEY privately in the process environment. Use the expanded local panel below the demo for extraction, and a separate read-only token for the Calendly test. Never host LOCAL_MODE. The public site is static and has no server-side keys. The bundled teaching JSON is hand-authored. For a real evaluation use the [official API specification](https://developer.calendly.com/openapi.yaml).
+The separate private account form accepts a short-lived, read-only Calendly token. Use an admin or owner account for organization coverage. Never publish the local lab or commit credentials.
 
-## Design
+To repeat the comparison, use a disposable copy with all three model tags installed. These commands overwrite the stored trial files. Check the vendor digest and inspect model output before rebuilding. A changed schema or rejected default stops the build.
 
-The figma folder contains the editable design generator and frame data. In the desktop editor, import the development plugin from its manifest in a blank design document. If Figma requires a generated ID, create a new local plugin and use the provided code.js. The browser walkthrough uses the same frame data.
+    curl -fsS https://developer.calendly.com/openapi/calendly-api.yaml -o calendly.yaml
+    python extract.py calendly.yaml
+    python benchmark.py qwen3.5:2b qwen3.5:4b gemma3:12b
+    python build.py
+    python -m unittest discover -v
+
+## Shipping boundaries
+
+This vertical slice supports a single provider. An additional provider needs a reviewed host and permission policy, a definition of activity, fixtures and a reference mapping. Unrecognized evidence should enter a review queue. A pilot would add vault-backed OAuth, isolated jobs with outbound restrictions, a limited read-only canary, signed approval per version, circuit breaking and rollback. Track the percentage of unique app requests that reach a complete production sync within 30 days without engineering help, including unsupported requests in the denominator.
+
+The Figma board shows six design states. The separate design walkthrough links them. The figma directory includes source data and a development plugin for rebuilding editable frames.

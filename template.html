@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connector Studio · Calendly</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#14283e;font:15px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,.line,footer,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:18px 5%;background:#10263c;color:white}header button{color:#14283e}header b{font-size:19px;letter-spacing:-.6px}header span{color:#b6c8dd;font-size:13px}i{font-style:normal;background:#2470ee;color:white;border-radius:10px;padding:5px 10px;font-weight:700}.push{margin-left:auto}main{max-width:1030px;padding:0 23px 45px;margin:auto}nav{margin:22px 0;justify-content:space-between}button,select,input,.file{border:1px solid #d2dce8;background:white;border-radius:8px;padding:11px 16px;color:inherit;font:inherit;font-weight:500;max-width:100%}button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:#195ace;color:#154fc0}button:disabled{opacity:.45;cursor:default}nav button{padding:5px;border:0;background:none;color:#50657b;font-size:14px}nav strong{border-radius:50%;display:inline-block;width:28px;line-height:28px;background:#e0e7ef;margin-right:5px}nav .on{color:#1558c6;font-weight:650}.on strong,.primary,.primary:hover{background:#195cdc;color:white;border-color:#195cdc}article{background:white;border:1px solid #dfe6ee;border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 18px #162a4506}h1{font-size:clamp(26px,4vw,35px);line-height:1.2;letter-spacing:-1.1px;margin:12px 0}h2{font-size:18px;margin:18px 0 8px}p{color:#50647a;margin:8px 0 20px}small{color:#2461b2;font-weight:650;letter-spacing:1.3px;font-size:11px}a{color:#1759c4}section{padding:18px;border:1px solid #dee6ef;border-radius:12px;margin:18px 0;overflow-wrap:anywhere}section b{font-size:17px}.hint,.bad,.ok{padding:14px 18px;border-radius:9px;margin:16px 0;background:#edf5ff;color:#1b508c}.bad{background:#fff1ef;color:#aa3022}.ok{background:#e8f7f1;color:#126147}footer{margin-top:26px;border-top:1px solid #e4ebf3;padding-top:22px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px;border-bottom:1px solid #e3eaf1}th{font-size:12px;color:#52647a;background:#f5f8fb}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10263c;color:#dcecff;padding:18px;max-height:340px;overflow:auto;border-radius:10px;font-size:13px}summary{cursor:pointer;color:#185ac7;margin:15px 0}.scroll{overflow:auto;max-height:295px}.metric{flex:1;min-width:125px}.metric b{font-size:32px;display:block;letter-spacing:-1px}.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#128270 70%,#e7a12d 70% 94%,#ccd7e6 94%)}input{min-width:0}input[type=text]{flex:1}code{font-size:13px}.mark{font-size:24px;color:#1761de;font-weight:800;border:2px solid #1761de;border-radius:50%;width:43px;text-align:center}#note{color:#a13120} @media(max-width:650px){nav{gap:3px;margin:15px 0}nav button{font-size:11px;padding:0}nav strong{display:block;margin:auto}main{padding:0 10px 20px}.line{gap:8px}header span{display:none}td,th{padding:7px}button{font-size:13px}}
+</style>
+<header><i>↗</i><b>Connector Studio</b><span> / &nbsp; Integrations</span><span class="push">Synthetic workspace &nbsp; • &nbsp; Read only</span><button onclick="reset()">Start over</button></header>
+<main><nav></nav><article></article></main>
+<script>
+const D=/*DATA*/;
+const titles=['Add docs','Access','Fields','Test','Approve'], $=s=>document.querySelector(s);
+let schedule='Manual';let days=60;let step=0,unsafe=false,result=null,mode='normal',approved=false,source='Calendly sample',logs=[],loaded=false;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const DOCS='https://developer.calendly.com/api-docs/4b402d5ab3edd-calendly-developer';
+const OPENAPI='https://developer.calendly.com/openapi/calendly-api.yaml';
+let docURL=DOCS,docError='',model=0,reading=false;
+function reset(){schedule='Manual';days=60;step=0;unsafe=approved=loaded=reading=false;result=null;mode='normal';logs=[];source='Calendly';model=0;docURL=DOCS;docError='';render()}
+function chooseModel(i){model=i;result=null;unsafe=approved=false;render()}
+function blocked(){return reading||!!docError||!D.trials[model]?.approved||policy(D.trials[model].plan)}
+function setSource(value){
+  docURL=value.trim();loaded=false;
+  docError=[DOCS,OPENAPI,'https://developer.calendly.com','https://developer.calendly.com/api-docs'].includes(docURL.replace(/\/$/,''))?'':'This version supports Calendly only. Restore the sample to continue.';
+  $('#note').textContent=docError;$('#next').disabled=blocked();
+}
+function checkDoc(doc){
+  if(!String(doc.openapi).startsWith('3.')||doc.servers?.length!==1||doc.servers[0].url.replace(/\/$/,'')!==D.plan.base_url)throw Error();
+  function field(node,parts,depth=0){
+    if(!node||depth>24)return false;
+    if(node.$ref){
+      const m=/^#\/components\/schemas\/([\w.-]+)$/.exec(node.$ref);
+      return !!m&&field(doc.components?.schemas?.[m[1]],parts,depth+1);
+    }
+    if(node.allOf)return node.allOf.some(n=>field(n,parts,depth+1));
+    if(!parts.length)return true;
+    const [part,...rest]=parts;
+    const child=node.properties?.[part.replace(/\[\]$/,'')];
+    return field(part.endsWith('[]')?child?.items:child,rest,depth+1);
+  }
+  for(const [i,e] of D.plan.endpoints.entries()){
+    const item=doc.paths[e.path],op=item.get;
+    if(!op||item.servers||op.servers||!op.description?.includes(e.scope))throw Error();
+    const auth=op.security??doc.security;
+    if(!auth?.length||!auth.every(a=>Object.keys(a).length&&Object.keys(a).every(k=>doc.components?.securitySchemes?.[k]?.scheme==='bearer')))throw Error();
+    const schema=op.responses?.['200']?.content?.['application/json']?.schema;
+    const paths=Object.values(e.fields).map(x=>(i?'collection[].':'')+x);
+    if(i)paths.push('pagination.next_page_token');
+    if(!paths.every(path=>field(schema,path.split('.'))))throw Error();
+    const required=i===0?[]:['count','organization','page_token',...(i===2?['status','min_start_time','max_start_time']:[])];
+    if(!required.every(k=>op.parameters?.some(p=>p.name===k)))throw Error();
+  }
+}
+async function upload(f){
+  if(!f)return;reset();reading=true;render();
+  try{
+    if(f.size>4000000)throw Error();
+    checkDoc(JSON.parse(await f.text()));loaded=true;
+  }catch{docError='Cannot verify this file. Check the Calendly server, scopes, filters and response fields, or restore the sample.'}
+  reading=false;render()
+}
+function firstStep(){
+  const t=D.trials[model];
+  return `<h1>Connect Calendly</h1><p>Before renewal, find people who may no longer need a seat. Test with 50 fictional members.</p>
+    <div class="line"><b>API documentation</b><a class="push" target="_blank" rel="noopener" href="${OPENAPI}">Official OpenAPI ↗</a></div>
+    <div class="line" style="margin:10px 0"><input aria-label="Calendly documentation URL" type="text" value="${esc(docURL)}" oninput="setSource(this.value)" ${loaded?'disabled':''}>
+    <label class="file">Upload JSON<input type="file" hidden accept=".json" onchange="upload(this.files[0])"></label>
+    <button onclick="reset()">Restore sample</button></div>
+    <div style="color:#52647a;font-size:13px">${reading?'Checking document…':loaded?'File verified locally against the three required operations. The recorded mapping still applies.':'The Calendly URL selects a saved copy of the documentation. Uploaded files stay in this tab.'}</div>
+    <section><div class="line"><b>Replay an AI extraction</b>
+    <select class="push" aria-label="Recorded model run" onchange="chooseModel(Number(this.value))">${['Qwen 3.5 · 4B','Qwen 3.5 · 2B','Gemma 3 · 12B'].map((x,i)=>'<option value="'+i+'" '+(model===i?'selected':'')+'>'+x+'</option>').join('')}</select></div>
+    <div class="${t.approved?'ok':'bad'}"><b>${t.approved?'Mapping verified':'Mapping blocked'}</b> &nbsp; ${t.paths_correct}/3 paths &nbsp; · &nbsp; ${t.scopes_correct}/3 scopes &nbsp; · &nbsp; ${t.fields_correct}/10 fields &nbsp; · &nbsp; ${t.seconds} s</div>
+    ${t.approved?'The model selected three reads from seven options. A fixed template generates the Python client.':'This model chose contacts for the roster and guest emails for hosts. Generating a connector could flag the wrong people.<br><button style="margin-top:12px" onclick="chooseModel(0)">Use the verified 4B run</button>'}
+    <details><summary>Inspect recorded output</summary><pre>${esc(JSON.stringify(t.output,null,2))}</pre></details>
+    </section><div style="font-size:13px;color:#50647a">No sign-in required. For fresh inference, run the <a target="_blank" rel="noopener" href="https://github.com/kartikvwr/connector-studio-demo#reproduce">local lab ↗</a>.</div>`
+}
+function runTest(type){
+let log=[],rows=[],hosts=new Set(),why='';
+try{
+if(type==='401')throw Error('401 · Token rejected. Reconnect before testing again.');
+if(type==='429')log.push('429 · Rate limit. Simulated 2 s pause, then retry.');
+log.push('200 · GET /users/me');
+for(const [path,data] of [['organization_memberships',D.people],['scheduled_events',D.events.filter(e=>Date.parse(e.start_time)>=Date.parse('2026-12-25')-days*86400000)]]){
+for(let i=0;i<data.length;i+=20){
+if(type==='bad'&&i===(data.length>20?20:0)&&path==='scheduled_events')throw Error('Missing event data on page '+(i/20+1)+'. No seat recommendations issued.');
+const page=data.slice(i,i+20);
+log.push('200 · GET /'+path+' · page '+(1+i/20)+' · '+page.length+' rows');
+if(path==='organization_memberships')rows.push(...page);else for(const e of page)if(e.status==='active'&&Date.parse(e.start_time)>=(Date.parse('2026-12-25')-days*86400000)&&Date.parse(e.start_time)<Date.parse('2026-12-25'))for(const h of e.event_memberships)hosts.add(h.user)
+}}
+rows=rows.map(x=>[x.user.name,Date.parse(x.created_at)>(Date.parse('2026-12-25')-days*86400000)?'Recent':hosts.has(x.user.uri)?'Activity':'Review']);
+}catch(e){why=e.message;rows=[];log.push(why)}
+return {rows,log,why}
+}
+function execute(){result=runTest(mode);approved=false;render()}
+function go(i){if(i>0&&blocked())return;if(i<4){unsafe=false;approved=false;}if(i<3)result=null;if(i===4&&!result?.rows.length)return;step=i;render()}
+function policy(plan){return plan.endpoints.some(e=>e.method!=='GET')||JSON.stringify(plan)!==JSON.stringify(D.plan)}
+function toggle(){const candidate=JSON.parse(JSON.stringify(D.plan));if(!unsafe)candidate.endpoints.push({method:'DELETE',path:'/organization_memberships/{uuid}'});unsafe=policy(candidate);approved=false;render()}
+function codeForWindow(){if(blocked())throw Error("Mapping blocked");
+if(![14,30,60].includes(days)) throw Error('Unsupported history');
+return D.code.replace('timedelta(days=60)','timedelta(days='+days+')')
+}
+function exportCode(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([codeForWindow()],{type:'text/plain'}));a.download='connector.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function table(head,rows){return '<div class="scroll"><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function approve(){if(unsafe||!result?.rows.length||!$('#person').value.trim()){ $('#note').textContent='Enter a reviewer name to record this decision.';return}approved=$('#person').value.trim();render()}
+function render(){if(typeof window!=="undefined")window.scrollTo(0,0);
+$('nav').innerHTML=titles.map((x,i)=>'<button class="'+(step===i?'on':'')+'" '+(i>step?'disabled':'')+' onclick="go('+i+')"><strong>'+(i<step?'✓':i+1)+'</strong> '+x+'</button>').join('');
+const ops=D.trials[model].plan.endpoints;
+let html='<small>CALENDLY &nbsp; / &nbsp; STEP '+(step+1)+' OF 5</small>';
+if(step===0)html+=firstStep();
+if(step===1)html+='<h1>Review read access</h1><p>Bearer authentication · A live organization-wide sync needs an admin or owner. This demo only uses sample records.</p>'+table(['Permission','Purpose'],ops.map((e,i)=>['<code>'+e.scope+'</code>',['Identify the connected account','Read members, roles and join dates','Find hosts of scheduled events'][i]]))+'<div class="ok">No write access. The connector cannot cancel meetings or remove users.</div>';
+if(step===2)html+='<h1>Check the field mapping</h1><p>Verified model output · Open each source to inspect the documented operation.</p>'+table(['Source','Output → API field','Evidence'],ops.map(e=>['<a target="_blank" rel="noopener" href="'+e.source+'">'+e.path+' ↗</a>',Object.entries(e.fields).map(([k,v])=>k+' → <code>'+v+'</code>').join('<br>'),'Matched']))+'<div class="hint">Meeting activity is inferred from event hosts. Login history and paid-seat status are unavailable.</div><div class="line"><b>Review period</b><select aria-label="Review period" onchange="days=Number(this.value);result=null;render()">'+[14,30,60].map(d=>'<option value="'+d+'" '+(d===days?'selected':'')+'>'+d+' days</option>').join('')+'</select><button onclick="exportCode()">Generate &amp; download Python</button></div><details><summary>View generated Python</summary><pre>'+esc(codeForWindow())+'</pre><button onclick="exportCode()">Download connector.py</button></details>';
+if(step===3)html+='<h1>Test in the sandbox</h1><p>50 fictional members · '+days+' days ending 25 Dec 2026 UTC · 20 records per page. Select a failure to see when the report is withheld.</p><div class="line"><select aria-label="Test case" onchange="mode=this.value;result=null;approved=false;render()">'+Object.entries({normal:'Successful sync','401':'401 · Invalid token','429':'429 · Retry once',bad:'Malformed event page'}).map(([k,v])=>'<option value="'+k+'" '+(mode===k?'selected':'')+'>'+v+'</option>').join('')+'</select><button onclick="execute()">Run sandbox</button></div>'+(result?'<div class="'+(result.why?'bad':'ok')+'">'+(result.why||'Complete · 50 members reconciled. Ready for review.')+'</div><pre>'+result.log.join('\n')+'</pre>'+table(['Sample member','Result'],result.rows.slice(34,37))+(result.why?'':'<details><summary>Sample JSON</summary><pre>'+esc(JSON.stringify({membership:D.people[34],event:D.events[34]},null,2))+'</pre></details>'):'');
+if(step===4){
+const counts=['Activity','Review','Recent'].map(s=>result.rows.filter(r=>r[1]===s).length);
+html+='<h1>'+(unsafe?'Approval blocked':approved?'Review recorded':counts[1]+' members need review')+'</h1><p>No hosted meetings in '+days+' days, inferred from scheduled events. Confirm seat type and business need before taking action.</p><div class="line">'+['With activity','Review','Recent joiners'].map((s,i)=>'<div class="metric"><b>'+counts[i]+'</b>'+s+'</div>').join('')+'</div><div class="bar" style="margin:18px 0;background:linear-gradient(90deg,#128270 '+(counts[0]*2)+'%,#e7a12d '+(counts[0]*2)+'% '+(100-counts[2]*2)+'%,#ccd7e6 '+(100-counts[2]*2)+'%)"></div><details><summary>See all 50 results</summary>'+table(['Member','Assessment'],[...result.rows].sort((a,b)=>b[1].localeCompare(a[1])))+'</details><div class="line"><button onclick="toggle()">'+(unsafe?'Restore read-only plan':'Try an unsafe spec')+'</button></div>'+(unsafe?'<div class="bad"><b>DELETE /organization_memberships/{uuid}</b><br>This connector could remove users. Only read access is allowed.</div>':approved?'<div class="ok">Approved in this session by '+esc(approved)+'. '+esc(schedule)+' cadence preview only. No production sync scheduled.</div>':'<div class="hint">Simulated approval · No access changes or automatic removals.</div>')+(!approved?'<div class="line"><label>Sync preview &nbsp;<select aria-label="Sync preview" onchange="schedule=this.value"><option '+(schedule==='Manual'?'selected':'')+'>Manual</option><option '+(schedule==='Weekly'?'selected':'')+'>Weekly</option><option '+(schedule==='Daily'?'selected':'')+'>Daily</option></select></label><input id="person"  type="text" placeholder="Reviewer name" maxlength="60"><button class="primary" '+(unsafe?'disabled':'')+' onclick="approve()">Approve demo</button></div>':'')
+}
+$('article').innerHTML=html+'<div id="note" role="alert">'+esc(docError)+'</div><footer>'+(step?'<button onclick="go('+(step-1)+')">Back</button>':'')+'<span class="push"></span>'+(step<4?'<button id="next" class="primary" '+((blocked()||(step===3&&!result?.rows.length))?'disabled':'')+' onclick="go('+(step+1)+')">'+['Review permissions','Check mapping','Continue to test','Review results'][step]+' →</button>':'<button onclick="reset()">New connector</button>')+'</footer>'
+}
+render()
+</script></html>

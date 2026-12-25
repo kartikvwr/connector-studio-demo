@@ -1,0 +1,1010 @@
+{
+  "source": "https://developer.calendly.com/openapi/calendly-api.yaml",
+  "sha256": "dc3d184c01bc30baac11a486b8ed6d593ab2ed8f4e095a0142e22855d0f07b44",
+  "paths": 63,
+  "operations": [
+    {
+      "path": "/activity_log_entries",
+      "method": "GET",
+      "title": "List activity log entries",
+      "auth": "bearer",
+      "scopes": [
+        "activity_log:read"
+      ],
+      "params": [
+        "organization",
+        "search_term",
+        "actor",
+        "sort",
+        "min_occurred_at",
+        "max_occurred_at",
+        "page_token",
+        "count",
+        "namespace",
+        "action"
+      ],
+      "fields": [
+        "collection[].action",
+        "collection[].actor.alternative_identifier",
+        "collection[].actor.display_name",
+        "collection[].actor.group.name",
+        "collection[].actor.group.role",
+        "collection[].actor.group.uri",
+        "collection[].actor.organization.role",
+        "collection[].actor.organization.uri",
+        "collection[].actor.type",
+        "collection[].actor.uri",
+        "collection[].fully_qualified_name",
+        "collection[].namespace",
+        "collection[].occurred_at",
+        "collection[].organization",
+        "collection[].uri",
+        "exceeds_max_total_count",
+        "last_event_time",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token",
+        "total_count"
+      ]
+    },
+    {
+      "path": "/user_availability_schedules",
+      "method": "GET",
+      "title": "List User Availability Schedules",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "user"
+      ],
+      "fields": [
+        "collection[].default",
+        "collection[].name",
+        "collection[].rules[].date",
+        "collection[].rules[].intervals[].from",
+        "collection[].rules[].intervals[].to",
+        "collection[].rules[].type",
+        "collection[].rules[].wday",
+        "collection[].timezone",
+        "collection[].uri",
+        "collection[].user"
+      ]
+    },
+    {
+      "path": "/event_type_availability_schedules",
+      "method": "GET",
+      "title": "List Event Type Availability Schedules",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "event_type"
+      ],
+      "fields": [
+        "collection[].availability_rule.name",
+        "collection[].availability_rule.rules[].date",
+        "collection[].availability_rule.rules[].intervals[].from",
+        "collection[].availability_rule.rules[].intervals[].to",
+        "collection[].availability_rule.rules[].type",
+        "collection[].availability_rule.rules[].wday",
+        "collection[].availability_rule.timezone",
+        "collection[].availability_rule.uri",
+        "collection[].availability_rule.user",
+        "collection[].availability_setting",
+        "collection[].event_type",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/event_type_meeting_limits",
+      "method": "GET",
+      "title": "List Event Type Meeting Limits",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "event_type"
+      ],
+      "fields": [
+        "collection[].daily_limit",
+        "collection[].event_type",
+        "collection[].monthly_limit",
+        "collection[].weekly_limit"
+      ]
+    },
+    {
+      "path": "/user_busy_times",
+      "method": "GET",
+      "title": "List User Busy Times",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "user",
+        "start_time",
+        "end_time"
+      ],
+      "fields": [
+        "collection[].buffered_end_time",
+        "collection[].buffered_start_time",
+        "collection[].end_time",
+        "collection[].event.uri",
+        "collection[].start_time",
+        "collection[].type"
+      ]
+    },
+    {
+      "path": "/user_holidays",
+      "method": "GET",
+      "title": "List User Holidays",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "user"
+      ],
+      "fields": [
+        "collection[].country",
+        "collection[].enabled",
+        "collection[].key",
+        "collection[].name",
+        "collection[].next_date",
+        "collection[].observed"
+      ]
+    },
+    {
+      "path": "/user_meeting_limits",
+      "method": "GET",
+      "title": "List User Meeting Limits",
+      "auth": "bearer",
+      "scopes": [
+        "availability:read"
+      ],
+      "params": [
+        "user"
+      ],
+      "fields": [
+        "collection[].daily_limit",
+        "collection[].monthly_limit",
+        "collection[].user",
+        "collection[].weekly_limit"
+      ]
+    },
+    {
+      "path": "/contacts",
+      "method": "GET",
+      "title": "List Contacts",
+      "auth": "bearer",
+      "scopes": [
+        "contacts:read"
+      ],
+      "params": [
+        "sort",
+        "email",
+        "phone_number",
+        "timezone",
+        "min_last_meeting_date",
+        "max_last_meeting_date",
+        "min_next_meeting_date",
+        "max_next_meeting_date",
+        "name",
+        "job_title",
+        "company",
+        "country",
+        "state",
+        "city",
+        "contact_list",
+        "count",
+        "page_token",
+        "exclude"
+      ],
+      "fields": [
+        "collection[].app_url",
+        "collection[].city",
+        "collection[].company",
+        "collection[].country",
+        "collection[].created_at",
+        "collection[].custom_fields[].label",
+        "collection[].custom_fields[].uri",
+        "collection[].custom_fields[].value",
+        "collection[].emails[].email",
+        "collection[].emails[].is_primary",
+        "collection[].first_email_date",
+        "collection[].job_title",
+        "collection[].last_email_date",
+        "collection[].last_interaction_date",
+        "collection[].last_meeting_date",
+        "collection[].linkedin",
+        "collection[].name",
+        "collection[].next_meeting_date",
+        "collection[].phone_numbers[].phone_number",
+        "collection[].state",
+        "collection[].timezone",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/contacts/custom_field_definitions",
+      "method": "GET",
+      "title": "List Contact Custom Field Definitions",
+      "auth": "bearer",
+      "scopes": [
+        "contacts:read"
+      ],
+      "params": [],
+      "fields": [
+        "collection[].created_at",
+        "collection[].currency",
+        "collection[].field_type",
+        "collection[].label",
+        "collection[].options[].color",
+        "collection[].options[].is_active",
+        "collection[].options[].label",
+        "collection[].options[].uuid",
+        "collection[].source.event_type_uri",
+        "collection[].source.question",
+        "collection[].source.type",
+        "collection[].updated_at",
+        "collection[].uri"
+      ]
+    },
+    {
+      "path": "/contact_lists",
+      "method": "GET",
+      "title": "List Contact Lists",
+      "auth": "bearer",
+      "scopes": [
+        "contacts:read"
+      ],
+      "params": [
+        "type"
+      ],
+      "fields": [
+        "collection[].contact_count",
+        "collection[].name",
+        "collection[].type",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/notes",
+      "method": "GET",
+      "title": "List Notes",
+      "auth": "bearer",
+      "scopes": [
+        "contacts:read"
+      ],
+      "params": [
+        "contact",
+        "min_remind_at",
+        "max_remind_at",
+        "completed",
+        "min_created_at",
+        "max_created_at",
+        "min_updated_at",
+        "max_updated_at",
+        "count",
+        "page_token"
+      ],
+      "fields": [
+        "collection[].body",
+        "collection[].completed_at",
+        "collection[].contact",
+        "collection[].created_at",
+        "collection[].remind_at",
+        "collection[].title",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/event_types",
+      "method": "GET",
+      "title": "List User's Event Types",
+      "auth": "bearer",
+      "scopes": [
+        "event_types:read"
+      ],
+      "params": [
+        "active",
+        "organization",
+        "user",
+        "user_availability_schedule",
+        "sort",
+        "admin_managed",
+        "page_token",
+        "count"
+      ],
+      "fields": [
+        "collection[].active",
+        "collection[].admin_managed",
+        "collection[].after_buffer",
+        "collection[].before_buffer",
+        "collection[].booking_method",
+        "collection[].color",
+        "collection[].created_at",
+        "collection[].custom_questions[].answer_choices[]",
+        "collection[].custom_questions[].enabled",
+        "collection[].custom_questions[].include_other",
+        "collection[].custom_questions[].name",
+        "collection[].custom_questions[].position",
+        "collection[].custom_questions[].required",
+        "collection[].custom_questions[].type",
+        "collection[].custom_questions[].uuid",
+        "collection[].deleted_at",
+        "collection[].description_html",
+        "collection[].description_plain",
+        "collection[].duration",
+        "collection[].duration_options[]",
+        "collection[].end_date",
+        "collection[].internal_note",
+        "collection[].is_paid",
+        "collection[].kind",
+        "collection[].locale",
+        "collection[].locations[].additional_info",
+        "collection[].locations[].kind",
+        "collection[].locations[].location",
+        "collection[].locations[].phone_number",
+        "collection[].locked_timezone",
+        "collection[].max_booking_time",
+        "collection[].min_booking_time",
+        "collection[].name",
+        "collection[].period_type",
+        "collection[].pooling_type",
+        "collection[].position",
+        "collection[].profile.name",
+        "collection[].profile.owner",
+        "collection[].profile.type",
+        "collection[].scheduling_url",
+        "collection[].secret",
+        "collection[].slug",
+        "collection[].start_date",
+        "collection[].start_time_increment",
+        "collection[].type",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/event_type_available_times",
+      "method": "GET",
+      "title": "List Event Type Available Times",
+      "auth": "bearer",
+      "scopes": [
+        "event_types:read"
+      ],
+      "params": [
+        "event_type",
+        "start_time",
+        "end_time",
+        "include_unavailable"
+      ],
+      "fields": [
+        "collection[].invitees_remaining",
+        "collection[].scheduling_url",
+        "collection[].start_time",
+        "collection[].status",
+        "collection[].unavailability_reasons[].code"
+      ]
+    },
+    {
+      "path": "/event_type_memberships",
+      "method": "GET",
+      "title": "List Event Type Hosts",
+      "auth": "bearer",
+      "scopes": [
+        "event_types:read"
+      ],
+      "params": [
+        "event_type",
+        "count",
+        "page_token"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].event_type.active",
+        "collection[].event_type.admin_managed",
+        "collection[].event_type.after_buffer",
+        "collection[].event_type.before_buffer",
+        "collection[].event_type.booking_method",
+        "collection[].event_type.color",
+        "collection[].event_type.created_at",
+        "collection[].event_type.custom_questions[].answer_choices[]",
+        "collection[].event_type.custom_questions[].enabled",
+        "collection[].event_type.custom_questions[].include_other",
+        "collection[].event_type.custom_questions[].name",
+        "collection[].event_type.custom_questions[].position",
+        "collection[].event_type.custom_questions[].required",
+        "collection[].event_type.custom_questions[].type",
+        "collection[].event_type.custom_questions[].uuid",
+        "collection[].event_type.deleted_at",
+        "collection[].event_type.description_html",
+        "collection[].event_type.description_plain",
+        "collection[].event_type.duration",
+        "collection[].event_type.duration_options[]",
+        "collection[].event_type.end_date",
+        "collection[].event_type.internal_note",
+        "collection[].event_type.is_paid",
+        "collection[].event_type.kind",
+        "collection[].event_type.locale",
+        "collection[].event_type.locations[].additional_info",
+        "collection[].event_type.locations[].kind",
+        "collection[].event_type.locations[].location",
+        "collection[].event_type.locations[].phone_number",
+        "collection[].event_type.locked_timezone",
+        "collection[].event_type.max_booking_time",
+        "collection[].event_type.min_booking_time",
+        "collection[].event_type.name",
+        "collection[].event_type.period_type",
+        "collection[].event_type.pooling_type",
+        "collection[].event_type.position",
+        "collection[].event_type.profile.name",
+        "collection[].event_type.profile.owner",
+        "collection[].event_type.profile.type",
+        "collection[].event_type.scheduling_url",
+        "collection[].event_type.secret",
+        "collection[].event_type.slug",
+        "collection[].event_type.start_date",
+        "collection[].event_type.start_time_increment",
+        "collection[].event_type.type",
+        "collection[].event_type.updated_at",
+        "collection[].event_type.uri",
+        "collection[].member.avatar_url",
+        "collection[].member.created_at",
+        "collection[].member.current_organization",
+        "collection[].member.email",
+        "collection[].member.locale",
+        "collection[].member.name",
+        "collection[].member.resource_type",
+        "collection[].member.scheduling_url",
+        "collection[].member.slug",
+        "collection[].member.time_notation",
+        "collection[].member.timezone",
+        "collection[].member.updated_at",
+        "collection[].member.uri",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/event_type_notification_settings",
+      "method": "GET",
+      "title": "List Event Type Notification Settings",
+      "auth": "bearer",
+      "scopes": [
+        "event_types:read"
+      ],
+      "params": [
+        "event_type"
+      ],
+      "fields": [
+        "collection[].calendar_invitation.body",
+        "collection[].calendar_invitation.subject",
+        "collection[].cancel_and_reschedule_links_enabled",
+        "collection[].cancellation_email.body",
+        "collection[].cancellation_email.subject",
+        "collection[].cancellation_policy",
+        "collection[].confirmation_email.body",
+        "collection[].confirmation_email.subject",
+        "collection[].confirmation_type",
+        "collection[].email_follow_up.body",
+        "collection[].email_follow_up.enabled",
+        "collection[].email_follow_up.subject",
+        "collection[].email_follow_up.timings[].interval",
+        "collection[].email_follow_up.timings[].unit",
+        "collection[].email_reminder.body",
+        "collection[].email_reminder.enabled",
+        "collection[].email_reminder.subject",
+        "collection[].email_reminder.timings[].interval",
+        "collection[].email_reminder.timings[].unit",
+        "collection[].event_type",
+        "collection[].reply_to",
+        "collection[].text_reminder.body",
+        "collection[].text_reminder.enabled",
+        "collection[].text_reminder.timings[].interval",
+        "collection[].text_reminder.timings[].unit"
+      ]
+    },
+    {
+      "path": "/group_relationships",
+      "method": "GET",
+      "title": "List Group Relationships",
+      "auth": "bearer",
+      "scopes": [
+        "groups:read"
+      ],
+      "params": [
+        "count",
+        "page_token",
+        "organization",
+        "owner",
+        "group"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].group",
+        "collection[].organization",
+        "collection[].owner",
+        "collection[].role",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/groups",
+      "method": "GET",
+      "title": "List Groups",
+      "auth": "bearer",
+      "scopes": [
+        "groups:read"
+      ],
+      "params": [
+        "organization",
+        "page_token",
+        "count"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].member_count",
+        "collection[].name",
+        "collection[].organization",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/locations",
+      "method": "GET",
+      "title": "List User Meeting Locations",
+      "auth": "bearer",
+      "scopes": [
+        "locations:read"
+      ],
+      "params": [
+        "user"
+      ],
+      "fields": [
+        "collection[].connected",
+        "collection[].kind"
+      ]
+    },
+    {
+      "path": "/meeting_recaps",
+      "method": "GET",
+      "title": "List Recaps",
+      "auth": "bearer",
+      "scopes": [
+        "meeting_recaps:read"
+      ],
+      "params": [
+        "event",
+        "start_time",
+        "end_time",
+        "status",
+        "attendee",
+        "count",
+        "page_token"
+      ],
+      "fields": [
+        "collection[].app_url",
+        "collection[].attendees[].host",
+        "collection[].attendees[].user_email",
+        "collection[].attendees[].user_name",
+        "collection[].created_at",
+        "collection[].end_time",
+        "collection[].event",
+        "collection[].location",
+        "collection[].name",
+        "collection[].start_time",
+        "collection[].status",
+        "collection[].transcript",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/organization_memberships",
+      "method": "GET",
+      "title": "List Organization Memberships",
+      "auth": "bearer",
+      "scopes": [
+        "organizations:read"
+      ],
+      "params": [
+        "page_token",
+        "count",
+        "email",
+        "organization",
+        "user",
+        "role"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].organization",
+        "collection[].role",
+        "collection[].updated_at",
+        "collection[].uri",
+        "collection[].user.avatar_url",
+        "collection[].user.created_at",
+        "collection[].user.email",
+        "collection[].user.locale",
+        "collection[].user.name",
+        "collection[].user.scheduling_url",
+        "collection[].user.slug",
+        "collection[].user.timezone",
+        "collection[].user.updated_at",
+        "collection[].user.uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/teams",
+      "method": "GET",
+      "title": "List Teams",
+      "auth": "bearer",
+      "scopes": [
+        "organizations:read"
+      ],
+      "params": [
+        "user",
+        "page_token",
+        "count"
+      ],
+      "fields": [
+        "collection[].name",
+        "collection[].organization",
+        "collection[].scheduling_url",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/outgoing_communications",
+      "method": "GET",
+      "title": "List outgoing communications",
+      "auth": "bearer",
+      "scopes": [
+        "outgoing_communications:read"
+      ],
+      "params": [
+        "organization",
+        "count",
+        "min_created_at",
+        "max_created_at",
+        "page_token"
+      ],
+      "fields": [
+        "collection[]",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token",
+        "total_count"
+      ]
+    },
+    {
+      "path": "/routing_form_submissions",
+      "method": "GET",
+      "title": "List Routing Form Submissions",
+      "auth": "bearer",
+      "scopes": [
+        "routing_forms:read"
+      ],
+      "params": [
+        "form",
+        "count",
+        "page_token",
+        "sort"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].questions_and_answers[].answer",
+        "collection[].questions_and_answers[].question",
+        "collection[].questions_and_answers[].question_uuid",
+        "collection[].result",
+        "collection[].routing_form",
+        "collection[].submitter",
+        "collection[].submitter_type",
+        "collection[].tracking.salesforce_uuid",
+        "collection[].tracking.utm_campaign",
+        "collection[].tracking.utm_content",
+        "collection[].tracking.utm_medium",
+        "collection[].tracking.utm_source",
+        "collection[].tracking.utm_term",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/routing_forms",
+      "method": "GET",
+      "title": "List Routing Forms",
+      "auth": "bearer",
+      "scopes": [
+        "routing_forms:read"
+      ],
+      "params": [
+        "organization",
+        "count",
+        "page_token",
+        "sort"
+      ],
+      "fields": [
+        "collection[].created_at",
+        "collection[].name",
+        "collection[].organization",
+        "collection[].questions[].answer_choices[]",
+        "collection[].questions[].name",
+        "collection[].questions[].required",
+        "collection[].questions[].type",
+        "collection[].questions[].uuid",
+        "collection[].status",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/scheduled_events",
+      "method": "GET",
+      "title": "List Events",
+      "auth": "bearer",
+      "scopes": [
+        "scheduled_events:read"
+      ],
+      "params": [
+        "user",
+        "organization",
+        "invitee_email",
+        "status",
+        "sort",
+        "min_start_time",
+        "max_start_time",
+        "page_token",
+        "count",
+        "group"
+      ],
+      "fields": [
+        "collection[].calendar_event.external_id",
+        "collection[].calendar_event.kind",
+        "collection[].cancellation.canceled_by",
+        "collection[].cancellation.canceler_type",
+        "collection[].cancellation.created_at",
+        "collection[].cancellation.reason",
+        "collection[].created_at",
+        "collection[].end_time",
+        "collection[].event_guests[].created_at",
+        "collection[].event_guests[].email",
+        "collection[].event_guests[].updated_at",
+        "collection[].event_memberships[].buffered_end_time",
+        "collection[].event_memberships[].buffered_start_time",
+        "collection[].event_memberships[].user",
+        "collection[].event_memberships[].user_email",
+        "collection[].event_memberships[].user_name",
+        "collection[].event_type",
+        "collection[].invitees_counter.active",
+        "collection[].invitees_counter.limit",
+        "collection[].invitees_counter.total",
+        "collection[].location",
+        "collection[].meeting_notes_html",
+        "collection[].meeting_notes_plain",
+        "collection[].name",
+        "collection[].start_time",
+        "collection[].status",
+        "collection[].updated_at",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/shares",
+      "method": "GET",
+      "title": "List Shares",
+      "auth": "bearer",
+      "scopes": [
+        "shares:read"
+      ],
+      "params": [
+        "user",
+        "min_created_at",
+        "max_created_at",
+        "event_type",
+        "sort",
+        "count",
+        "page_token"
+      ],
+      "fields": [
+        "collection[].contact",
+        "collection[].created_at",
+        "collection[].scheduling_links[].booking_url",
+        "collection[].scheduling_links[].owner",
+        "collection[].scheduling_links[].owner_type",
+        "collection[].share_override.availability_rule.rules[].date",
+        "collection[].share_override.availability_rule.rules[].intervals[].from",
+        "collection[].share_override.availability_rule.rules[].intervals[].to",
+        "collection[].share_override.availability_rule.rules[].type",
+        "collection[].share_override.availability_rule.rules[].wday",
+        "collection[].share_override.availability_rule.timezone",
+        "collection[].share_override.duration",
+        "collection[].share_override.duration_options[]",
+        "collection[].share_override.end_date",
+        "collection[].share_override.hide_location",
+        "collection[].share_override.location_configurations[].additional_info",
+        "collection[].share_override.location_configurations[].kind",
+        "collection[].share_override.location_configurations[].location",
+        "collection[].share_override.location_configurations[].phone_number",
+        "collection[].share_override.location_configurations[].position",
+        "collection[].share_override.max_booking_time",
+        "collection[].share_override.min_booking_time",
+        "collection[].share_override.name",
+        "collection[].share_override.period_type",
+        "collection[].share_override.start_date",
+        "collection[].status",
+        "collection[].uri",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/users/me",
+      "method": "GET",
+      "title": "Get current user",
+      "auth": "bearer",
+      "scopes": [
+        "users:read"
+      ],
+      "params": [],
+      "fields": [
+        "resource.avatar_url",
+        "resource.created_at",
+        "resource.current_organization",
+        "resource.email",
+        "resource.locale",
+        "resource.name",
+        "resource.resource_type",
+        "resource.scheduling_url",
+        "resource.slug",
+        "resource.time_notation",
+        "resource.timezone",
+        "resource.updated_at",
+        "resource.uri"
+      ]
+    },
+    {
+      "path": "/webhook_subscriptions",
+      "method": "GET",
+      "title": "List Webhook Subscriptions",
+      "auth": "bearer",
+      "scopes": [
+        "webhooks:read"
+      ],
+      "params": [
+        "organization",
+        "user",
+        "group",
+        "page_token",
+        "count",
+        "sort",
+        "scope"
+      ],
+      "fields": [
+        "collection[].callback_url",
+        "collection[].created_at",
+        "collection[].creator",
+        "collection[].events[]",
+        "collection[].group",
+        "collection[].organization",
+        "collection[].retry_started_at",
+        "collection[].scope",
+        "collection[].state",
+        "collection[].updated_at",
+        "collection[].uri",
+        "collection[].user",
+        "pagination.count",
+        "pagination.next_page",
+        "pagination.next_page_token",
+        "pagination.previous_page",
+        "pagination.previous_page_token"
+      ]
+    },
+    {
+      "path": "/sample_webhook_data",
+      "method": "GET",
+      "title": "Get sample webhook data",
+      "auth": "bearer",
+      "scopes": [
+        "webhooks:read"
+      ],
+      "params": [
+        "event",
+        "organization",
+        "user",
+        "scope",
+        "group"
+      ],
+      "fields": [
+        "created_at",
+        "created_by",
+        "event",
+        "payload"
+      ]
+    }
+  ]
+}

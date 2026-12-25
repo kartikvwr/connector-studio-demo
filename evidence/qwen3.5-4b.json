@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.5:4b",
+  "candidates": 7,
+  "seconds": 32.41,
+  "input_tokens": 1409,
+  "output_tokens": 206,
+  "output": {
+    "identity": {
+      "path": "/users/me",
+      "scope": "users:read",
+      "fields": {
+        "name": "resource.name",
+        "organization": "resource.current_organization"
+      }
+    },
+    "members": {
+      "path": "/organization_memberships",
+      "scope": "organizations:read",
+      "fields": {
+        "id": "collection[].user.uri",
+        "name": "collection[].user.name",
+        "email": "collection[].user.email",
+        "role": "collection[].role",
+        "joined": "collection[].created_at"
+      }
+    },
+    "events": {
+      "path": "/scheduled_events",
+      "scope": "scheduled_events:read",
+      "fields": {
+        "hosts": "collection[].event_memberships[].user",
+        "start": "collection[].start_time",
+        "status": "collection[].status"
+      }
+    }
+  },
+  "paths_correct": 3,
+  "scopes_correct": 3,
+  "fields_correct": 10,
+  "approved": true
+}

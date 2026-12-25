@@ -10,3 +10,6 @@ docs/download.*
 live-status.json
 live_check.py
 Verify-Live.command
+
+calendly.yaml
+.ruff_cache/
