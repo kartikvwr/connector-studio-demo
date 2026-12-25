@@ -23,6 +23,22 @@ class Suite(unittest.TestCase):
             generate(REFERENCE).strip(), Path("connector.py").read_text().strip()
         )
 
+    def test_identified_api_client(self):
+        from unittest.mock import patch
+
+        with patch.object(connector, "build_opener") as opener:
+            client = opener.return_value
+            response = client.open.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = b'{}'
+            connector.live("/users/me", {}, "placeholder")
+            request = client.open.call_args.args[0]
+            self.assertEqual(request.full_url, "https://api.calendly.com/users/me")
+            self.assertEqual(request.get_method(), "GET")
+            self.assertTrue(request.get_header("User-agent").startswith("ConnectorStudio/"))
+            self.assertEqual(request.get_header("Accept"), "application/json")
+            self.assertEqual(request.get_header("Authorization"), "Bearer placeholder")
+
     def test_401(self):
         with self.assertRaises(PermissionError):
             self.sync("401")

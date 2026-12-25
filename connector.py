@@ -55,8 +55,12 @@ class StopRedirect(HTTPRedirectHandler):
 
 def live(path, query, token):
     request = Request(
-        PLAN["base_url"] + path + "?" + urlencode(query),
-        headers={"Authorization": "Bearer " + token},
+        PLAN["base_url"] + path + ("?" + urlencode(query) if query else ""),
+        headers={
+            "Authorization": "Bearer " + token,
+            "User-Agent": "ConnectorStudio/1.0 (Calendly read-only integration; Python)",
+            "Accept": "application/json",
+        },
     )
     try:
         with build_opener(StopRedirect).open(request, timeout=12) as response:

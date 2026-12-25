@@ -19,7 +19,11 @@ def check(token, client=None):
     try:
         req = Request(
             "https://api.calendly.com/users/me",
-            headers={"Authorization": "Bearer " + token},
+            headers={
+                    "Authorization": "Bearer " + token,
+                    "User-Agent": "ConnectorStudio/1.0 (Calendly read-only integration; Python)",
+                    "Accept": "application/json",
+                },
         )
         with (client or build_opener(NoRedirect)).open(req, timeout=12) as response:
             data = json.loads(response.read(512000))

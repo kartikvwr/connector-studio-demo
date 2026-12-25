@@ -13,6 +13,7 @@ test_cohost (tests.test_flow.Suite.test_cohost) ... ok
 test_domain (tests.test_flow.Suite.test_domain) ... ok
 test_endpoint (tests.test_flow.Suite.test_endpoint) ... ok
 test_generated_source (tests.test_flow.Suite.test_generated_source) ... ok
+test_identified_api_client (tests.test_flow.Suite.test_identified_api_client) ... ok
 test_logs (tests.test_flow.Suite.test_logs) ... ok
 test_loop (tests.test_flow.Suite.test_loop) ... ok
 test_pagination_and_counts (tests.test_flow.Suite.test_pagination_and_counts) ... ok
@@ -21,7 +22,7 @@ test_redaction (tests.test_flow.Suite.test_redaction) ... ok
 test_retry_cap (tests.test_flow.Suite.test_retry_cap) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.013s
+Ran 22 tests in 0.027s
 
 OK
 PASS · Node logic checks with stub DOM · model rejection, URL gate, upload, navigation, 401, partial page, normal, 429, unsafe plan, approval, reset, invalid input
