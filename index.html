@@ -23,7 +23,7 @@ if(type==='429')log.push('429 · Rate limit. Simulated 2 s pause, then retry.');
 log.push('200 · GET /users/me');
 for(const [path,data] of [['organization_memberships',D.people],['scheduled_events',D.events.filter(e=>Date.parse(e.start_time)>=Date.parse('2026-12-25')-days*86400000)]]){
 for(let i=0;i<data.length;i+=20){
-if(type==='bad'&&i===20&&path==='scheduled_events')throw Error('Missing event data on page 2. No seat recommendations issued.');
+if(type==='bad'&&i===(data.length>20?20:0)&&path==='scheduled_events')throw Error('Missing event data on page '+(i/20+1)+'. No seat recommendations issued.');
 const page=data.slice(i,i+20);
 log.push('200 · GET /'+path+' · page '+(1+i/20)+' · '+page.length+' rows');
 if(path==='organization_memberships')rows.push(...page);else for(const e of page)if(e.status==='active'&&Date.parse(e.start_time)>=(Date.parse('2026-12-25')-days*86400000)&&Date.parse(e.start_time)<Date.parse('2026-12-25'))for(const h of e.event_memberships)hosts.add(h.user)
