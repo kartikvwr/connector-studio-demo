@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Calendly teaching subset",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.calendly.com"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/users/me": {
+      "get": {
+        "description": "Required permission users:read. Read resource.name, resource.current_organization. Pagination none",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/organization_memberships": {
+      "get": {
+        "description": "Required permission organizations:read. Read user.uri, user.name, user.email, role, created_at. Pagination page_token -> pagination.next_page_token",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/scheduled_events": {
+      "get": {
+        "description": "Required permission scheduled_events:read. Read event_memberships[].user, start_time, status. Pagination page_token -> pagination.next_page_token",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  }
+}

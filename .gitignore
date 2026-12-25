@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+*.log
+docs/calendly.yaml
+docs/download.*
+live-status.json
+live_check.py
+Verify-Live.command

@@ -1,0 +1,74 @@
+import os,json,time,logging
+from datetime import datetime,timezone,timedelta
+from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+
+class StopRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args):return None
+
+def live(path,query,token):
+    request=Request(PLAN['base_url']+path+'?'+urlencode(query),headers={'Authorization':'Bearer '+token})
+    try:
+        with build_opener(StopRedirect).open(request,timeout=12) as response:
+            return response.status,response.headers,json.loads(response.read(4000000))
+    except HTTPError as e:
+        return e.code,e.headers,None
+
+def lookup(row,path):
+    for key in path.split('.'):row=row[key]
+    return row
+
+def run(token,transport=live,sleep=time.sleep,now=None,log=logging.info):
+    if not token:raise ValueError('Token required')
+    now=now or datetime.now(timezone.utc)
+    start=now-timedelta(days=60)
+    me,members,events=PLAN['endpoints']
+    def get(op,q):
+        for attempt in range(3):
+            status,h,data=transport(op['path'],q,token)
+            log(json.dumps(dict(path=op['path'],status=status,attempt=attempt+1)).replace(token,'[REDACTED]'))
+            if status==200 and isinstance(data,dict):return data
+            if status==401:raise PermissionError('Replace the token.')
+            if status==403:raise PermissionError('Check organization privileges.')
+            if status not in (429,500,502,503,504) or attempt==2:raise ValueError('Incomplete sync')
+            wait=int(h.get('X-RateLimit-Reset',60)) if status==429 else 2**attempt
+            if not 0<=wait<=60:raise ValueError('Retry deferred')
+            sleep(wait)
+    profile=get(me,{})
+    org=lookup(profile,me['fields']['organization'])
+    if not isinstance(org,str) or not org.startswith(PLAN['base_url']+'/organizations/'):raise ValueError('Unknown organization')
+    def pages(op,**filters):
+        q=dict(organization=org,count=20,**filters)
+        seen=set()
+        for _ in range(100):
+            result=get(op,q)
+            if not isinstance(result.get('collection'),list):raise ValueError('Malformed response')
+            yield from result['collection']
+            cursor=result['pagination']['next_page_token']
+            if cursor is None:return
+            if not isinstance(cursor,str) or not cursor or cursor in seen:raise ValueError('Invalid page token')
+            seen.add(cursor)
+            q['page_token']=cursor
+        raise ValueError('Page limit exceeded')
+    people={}
+    for row in pages(members):
+        item={k:lookup(row,v) for k,v in members['fields'].items()}
+        if not item['id'] or item['id'] in people:raise ValueError('Ambiguous membership')
+        people[item['id']]=item
+    hosts=set()
+    for row in pages(events,status='active',min_start_time=start.isoformat(),max_start_time=now.isoformat()):
+        if row['status']!='active' or not start<=datetime.fromisoformat(row['start_time'])<now:continue
+        if not row.get('event_memberships'):raise ValueError('Host missing')
+        for host in row['event_memberships']:
+            if not host.get('user'):raise ValueError('Host missing')
+            hosts.add(host['user'])
+    for uid,item in people.items():
+        joined=datetime.fromisoformat(item['joined'])
+        item['result']='Recent' if joined>start else 'Activity' if uid in hosts else 'Review'
+    return list(people.values())
+
+if __name__=='__main__':
+    logging.basicConfig(level=logging.INFO)
+    rows=run(os.environ.get('CALENDLY_TOKEN'))
+    print(json.dumps({k:sum(x['result']==k for x in rows) for k in ('Activity','Recent','Review')}))
